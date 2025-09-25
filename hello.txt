@@ -1,1 +1,3 @@
-fjhfjhfufhd
+create table t1(name int)
+show tables
+drop table t1
