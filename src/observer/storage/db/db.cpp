@@ -163,7 +163,7 @@ RC Db::create_table(const char *table_name, span<const AttrInfoSqlNode> attribut
 
 RC Db::drop_table(const char *table_name)   // drop table
 {
-  // RC rc = RC::SUCCESS;
+  RC rc = RC::SUCCESS;
   // check table_name
   if (opened_tables_.count(table_name) == 0) {
     LOG_WARN("Table %s not exist.", table_name);
@@ -172,11 +172,11 @@ RC Db::drop_table(const char *table_name)   // drop table
 
   Table  *table = find_table(table_name);
   
-  // rc = table->drop();
-  // if (rc != RC::SUCCESS) {
-  //   LOG_ERROR("Failed to drop table %s.", table_name);
-  //   return rc;
-  // }
+  rc = table->drop();
+  if (rc != RC::SUCCESS) {
+    LOG_ERROR("Failed to drop table %s.", table_name);
+    return rc;
+  }
   
   delete table;
   opened_tables_.erase(table_name);

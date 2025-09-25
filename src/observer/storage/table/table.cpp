@@ -132,21 +132,8 @@ RC Table::drop()    // drop table
   string meta_file_path = table_meta_file(base_dir_.c_str(), name());
   string data_file_path = table_data_file(base_dir_.c_str(), name());
 
-  if (data_buffer_pool_ != nullptr) {
-    data_buffer_pool_->close_file();
-    data_buffer_pool_ = nullptr;
-  }
-
   ::remove(meta_file_path.c_str());
   ::remove(data_file_path.c_str());
-
-  for (int i = 0; i < table_meta_.index_num(); i++) {
-    Index *idx = indexes_[i];
-    string index_file_path = table_index_file(base_dir_.c_str(), name(), idx->index_meta().name());
-    idx = nullptr;
-    ::remove(index_file_path.c_str());
-  }
-  indexes_.clear();
 
   return RC::SUCCESS;
 }
